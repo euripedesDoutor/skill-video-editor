@@ -1,19 +1,40 @@
 ---
 name: edicao-video
 license: MIT
-description: Edita vídeos reais gravados (celular, câmera, tela) de ponta a ponta com FFmpeg e Python locais - legendas dinâmicas palavra por palavra, texto atrás da pessoa, fogo e outros VFX presos à mão com luz no rosto, remoção de fundo, rastreio, correção de cor, cortes de silêncio, zoom, versão vertical, logos e cartões animados, modelos 3D, efeitos sonoros e áudio nivelado. Use quando pedirem para editar, legendar, cortar, melhorar ou pôr efeitos em um vídeo existente. Para motion design ou animação do zero, prefira motion-pop.
+description: Edita vídeos reais gravados (celular, câmera, tela) de ponta a ponta com FFmpeg e Python locais - legendas dinâmicas palavra por palavra, texto atrás da pessoa, fogo e outros VFX presos à mão com luz no rosto, remoção de fundo, rastreio, correção de cor, cortes de silêncio, zoom, versão vertical, logos e cartões animados, modelos 3D, efeitos sonoros e áudio nivelado. Oferece três estilos prontos à escolha - Vitrine (claro, dados animados), Dossiê (escuro, documentário) e Painel (notícia em tela dividida). Use quando pedirem para editar, legendar, cortar, melhorar ou pôr efeitos em um vídeo existente. Para motion design ou animação do zero, prefira motion-pop.
 ---
 
 # Edição de vídeo
 
 Entregue o MP4 pronto e conferido. Preserve o original e trabalhe numa cópia. Rode tudo localmente; não envie o vídeo a serviços externos nem gaste créditos sem o usuário pedir.
 
+## 0. Escolher o estilo
+
+Antes do roteiro, defina o estilo. Se o usuário já indicou um, use-o. Se não indicou, mostre as opções e pergunte uma vez; se ele deixar por sua conta, escolha pelo conteúdo e diga qual foi.
+
+| Estilo | Como é | Melhor para |
+|---|---|---|
+| **1. Vitrine** | Fundo claro, cartões, gráficos e números animados; um objeto se transforma na próxima cena | comparação, números, tecnologia, tutorial |
+| **2. Dossiê** | Quase preto, vermelho e osso; palavras montadas no ritmo da voz, tarjas e desenhos de linha | história, polêmica, curiosidade |
+| **3. Painel** | Tela dividida: imagens em cima, rosto embaixo, etiqueta na divisão; corte seco | notícia, novidade, lista de fatos |
+
+Também existe a edição **livre** (seções 4 a 8): legenda com contorno, texto atrás da pessoa, fogo e VFX. Use-a quando pedirem esses efeitos.
+
+**Num dos três estilos, leia [referencias/estilos.md](referencias/estilos.md) e siga-o.** Ele substitui as seções 4, 5, 5b e 8 no que for diferente: nada de legenda com contorno, tremor, clarão ou texto atrás da pessoa. Corte de silêncio, áudio, conferência e limites continuam valendo.
+
+```powershell
+python scripts/estilos.py still pasta vitrine roteiro.json previa.jpg
+python scripts/estilos.py render pasta vitrine roteiro.json saida.mp4 4
+```
+
+Antes, rode `preparar.py`, `transcrever.py`, `rastrear.py` (para o enquadramento seguir o rosto) e, para tirar pausas, `cortes.py`. Rode `still` e olhe a folha antes de `render`. Trocar de estilo exige outro roteiro, pois cada um tem seus componentes.
+
 ## 1. Fluxo
 
 1. **Inspecionar:** confira espaço livre em disco (deixe ao menos 3 GB) e rode `ffprobe` (resolução, fps, VFR, rotação, áudio) e uma folha de quadros. Veja as imagens antes de decidir.
 2. **Preparar:** `python scripts/preparar.py video.mp4 trabalho`. Cria `cfr.mp4` (30 fps constantes), `a16.wav` e `folha.jpg`. Quadro n = n/fps em todos os passos.
 3. **Transcrever:** a fala é também o roteiro. Procure pedidos falados ("bota fogo aqui") e anote o segundo exato.
-4. **Roteirizar:** marque 1 clímax a cada 5 a 8 s e um elemento visual a cada 2 a 4 s, cada um ligado à palavra falada. Para cada um: início, fim, âncora, camada (atrás/frente) e som.
+4. **Roteirizar:** no estilo escolhido, escreva o `roteiro.json`. Na edição livre, marque 1 clímax a cada 5 a 8 s e um elemento visual a cada 2 a 4 s, cada um ligado à palavra falada. Para cada um: início, fim, âncora, camada (atrás/frente) e som.
 5. **Recortar e rastrear** só se algum efeito precisar.
 6. **Testar em quadros parados** (início, meio, pico, movimento rápido, fim). Olhe, ajuste, repita. Só então renderize tudo.
 7. **Renderizar, conferir, entregar.**
@@ -28,7 +49,7 @@ env/Scripts/python -m pip install faster-whisper mediapipe opencv-contrib-python
 env/Scripts/python "$env:USERPROFILE/.claude/skills/edicao-video/scripts/modelos.py" trabalho/models
 ```
 
-`modelos.py` baixa de fontes oficiais: MediaPipe (mão, rosto), Robust Video Matting e a fonte Anton. A primeira transcrição também baixa o modelo Whisper.
+`modelos.py` baixa de fontes oficiais: MediaPipe (mão, rosto), Robust Video Matting e as fontes (Anton, Inter Tight, Instrument Serif, JetBrains Mono, Silkscreen). A primeira transcrição também baixa o modelo Whisper.
 
 ## 3. Scripts
 
@@ -38,9 +59,11 @@ env/Scripts/python "$env:USERPROFILE/.claude/skills/edicao-video/scripts/modelos
 | `transcrever.py` | `pasta ["vocabulário"]` | `words.json`: `[palavra, início, fim]` |
 | `legendas.py` | `pasta saida.mp4 [largura altura]` | vídeo com legenda dinâmica; se houver `track.json`, o corte segue o rosto |
 | `recortar.py` | `pasta [ini-fim,ini-fim]` | `alpha.mkv` cinza sem perda; recorta só os trechos pedidos, em segundos |
+| `cortes.py` | `pasta ini fim [limiar_dB] [pausa_min]` | `seg.json` com os trechos falados; avisa palavra que ficou quase toda fora |
+| `estilos.py` | `still\|render pasta estilo roteiro.json saida` | folha de prévia ou MP4 pronto num dos três estilos |
 | `rastrear.py` | `pasta` | `track.json`: `h` = mãos (21 pontos), `f` = rosto |
 
-`exemplos/` guarda um projeto real. **São referência, não ferramentas prontas:** tempos, textos, resolução (848×478 → 1920×1080) e posições estão fixos. Copie e adapte.
+`exemplos/roteiro_*.json` mostram o formato de cada estilo. Os demais arquivos de `exemplos/` vêm de projetos reais. **São referência, não ferramentas prontas:** tempos, textos, resolução (848×478 → 1920×1080) e posições estão fixos. Copie e adapte.
 - `dinamico.py` + `dinamico_som.py`: **melhor ponto de partida para vídeo vertical falado.** Cortes, câmera virtual, texto e objetos atrás, cartões, logos, 3D e legendas, tudo em listas (`SEG`, `BIG`, `FRONT`, `BACK`, `EMP`). `info` lista tempos e grava `trechos.txt` para o recorte; `still` testa quadros; `render` gera um trecho.
 - `sim.py`: fogo por simulação de fluido seguindo a mão.
 - `comp.py`: composição do projeto do fogo; lê o antigo `alpha.npy`, troque pela leitura de `alpha.mkv` (função `alpha` de `dinamico.py`) (texto atrás, fogo, luz 3D, faíscas, zoom, legendas).
@@ -120,6 +143,7 @@ Defeitos comuns: traços do rosto sumindo (ganho alto), buraco preto no nariz (n
 
 ## 10. Áudio
 
+- `afftdn` atrasa a voz cerca de 30 ms: compense medindo a correlação com o áudio original (`estilos.py` já faz isso).
 - Voz: `highpass=f=75,afftdn=nr=8,acompressor=threshold=-20dB:ratio=2.5,loudnorm=I=-14:TP=-2`.
 - Efeitos discretos: whoosh em textos, grave em impactos, estalos seguindo a energia do fogo. Música uns 18 a 22 dB abaixo da voz, com `sidechaincompress`.
 - Use som próprio, sintetizado ou licenciado. Alvo: −14 LUFS e pico abaixo de −1 dBTP (`ebur128=peak=true`).
