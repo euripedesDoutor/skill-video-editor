@@ -14,6 +14,11 @@ while i<E:
     i=j
   else:i+=1
 S=[[max(a0,x-.07),min(b0,y+.11)] for x,y in S if y-x>.12]
+U=[]
+for x,y in S:
+  if U and x<=U[-1][1]+.02:U[-1][1]=max(U[-1][1],y)
+  else:U.append([x,y])
+S=U
 json.dump(S,open(f"{d}/seg.json","w"));W=json.load(open(f"{d}/words.json",encoding="utf8"))
 print(len(S),"trechos |",round(sum(y-x for x,y in S),1),"s de",b0-a0)
 print("cortado:",[f"{S[i][1]:.2f}-{S[i+1][0]:.2f}" for i in range(len(S)-1)])
