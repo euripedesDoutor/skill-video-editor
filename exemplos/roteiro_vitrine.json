@@ -1,0 +1,124 @@
+{
+ "estilo": "vitrine",
+ "cenas": [
+  {
+   "tipo": "ranking",
+   "titulo": "Ranking",
+   "sub": "exemplo",
+   "linhas": [
+    [
+     "Alfa",
+     62
+    ],
+    [
+     "Beta",
+     61,
+     "#222222,#777777"
+    ],
+    [
+     "Gama",
+     59
+    ],
+    [
+     "Meu item",
+     65,
+     "#0E4E7A,#4FA3D1"
+    ],
+    [
+     "Delta",
+     55
+    ]
+   ],
+   "sobe": "Meu item",
+   "de": 52,
+   "em": 0.6,
+   "fonte": "dados de exemplo",
+   "ini": 0.0,
+   "fim": 2.5
+  },
+  {
+   "tipo": "placar",
+   "a": {
+    "nome": "Alfa",
+    "arte": "#0E4E7A,#4FA3D1",
+    "img": "#0E4E7A,#4FA3D1"
+   },
+   "b": {
+    "nome": "Beta",
+    "arte": "#111111,#555555",
+    "img": "#111111,#555555"
+   },
+   "itens": [
+    {
+     "nome": "Código",
+     "sub": "teste",
+     "valor": "52 × 44",
+     "lado": "a"
+    },
+    {
+     "nome": "Visual",
+     "sub": "teste",
+     "valor": "40 × 48",
+     "lado": "b"
+    },
+    {
+     "nome": "Texto",
+     "sub": "teste",
+     "valor": "71 × 60",
+     "lado": "a"
+    }
+   ],
+   "ini": 2.5,
+   "fim": 5.0
+  },
+  {
+   "tipo": "midia",
+   "titulo": "Do plano ao vídeo",
+   "midia": "#0E4E7A,#4FA3D1",
+   "etapas": [
+    {
+     "texto": "Corte"
+    },
+    {
+     "texto": "Legenda"
+    },
+    {
+     "texto": "Efeitos"
+    }
+   ],
+   "ini": 5.0,
+   "fim": 7.5
+  },
+  {
+   "tipo": "numero",
+   "valor": 5000,
+   "sub": "curtidas",
+   "ini": 7.5,
+   "fim": 10.0
+  },
+  {
+   "tipo": "midia",
+   "midia": "#0E4E7A,#4FA3D1",
+   "entrada": "mascara",
+   "ini": 10.0,
+   "fim": 12.5
+  },
+  {
+   "tipo": "pergunta",
+   "layout": "dividido",
+   "titulo": "Qual estilo primeiro?",
+   "opcoes": [
+    "Vitrine",
+    "Dossiê",
+    "Painel"
+   ],
+   "campo": "Comenta o seu",
+   "ini": 12.5,
+   "fim": 15.0
+  }
+ ],
+ "destaques": [
+  "skill",
+  "likes"
+ ]
+}

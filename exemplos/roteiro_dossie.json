@@ -1,0 +1,90 @@
+{
+ "estilo": "dossie",
+ "cenas": [
+  {
+   "tipo": "multidao",
+   "texto": "A fila virou multidão",
+   "enfase": [
+    "multidão"
+   ],
+   "tarja": {
+    "texto": "todo dia"
+   },
+   "ini": 0.0,
+   "fim": 2.5
+  },
+  {
+   "tipo": "tarjas",
+   "texto": "O resultado ficou",
+   "itens": [
+    {
+     "texto": "rápido"
+    },
+    {
+     "texto": "limpo"
+    },
+    {
+     "texto": "bonito",
+     "verm": true
+    }
+   ],
+   "ini": 2.5,
+   "fim": 5.0
+  },
+  {
+   "tipo": "documento",
+   "titulo": "Está no manual",
+   "enfase": [
+    "manual"
+   ],
+   "trecho": "Este é um trecho de exemplo para mostrar como o marcador destaca apenas a parte que importa na fala.",
+   "marca": "o marcador destaca apenas a parte",
+   "fonte": "texto de exemplo",
+   "ini": 5.0,
+   "fim": 7.5
+  },
+  {
+   "tipo": "decifrar",
+   "texto": "SKILL",
+   "titulo": "o nome é",
+   "etiquetas": [
+    "código aberto",
+    "licença MIT"
+   ],
+   "ini": 7.5,
+   "fim": 10.0
+  },
+  {
+   "tipo": "fila",
+   "titulo": "A ordem mudou",
+   "enfase": [
+    "mudou"
+   ],
+   "itens": [
+    "editar na mão",
+    "usar a skill"
+   ],
+   "carimbo": "DEPOIS",
+   "ini": 10.0,
+   "fim": 12.5
+  },
+  {
+   "tipo": "frase",
+   "texto": "pra sempre assim",
+   "icone": "infinito",
+   "ini": 12.5,
+   "fim": 15.0
+  },
+  {
+   "tipo": "frase",
+   "texto": "uma rede nova",
+   "icone": "rede",
+   "ini": 15.0,
+   "fim": 17.5
+  }
+ ],
+ "destaques": [
+  "skill",
+  "likes"
+ ]
+}

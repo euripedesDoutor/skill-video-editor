@@ -1,0 +1,74 @@
+{
+ "estilo": "painel",
+ "cenas": [
+  {
+   "tipo": "escala",
+   "layout": "dividido",
+   "titulo": "Nível de dificuldade",
+   "sub": "exemplo",
+   "niveis": [
+    "Baixo",
+    "Médio",
+    "Alto",
+    "Extremo"
+   ],
+   "ativo": 3,
+   "nota": "nível máximo",
+   "ini": 0.0,
+   "fim": 2.5
+  },
+  {
+   "tipo": "cta",
+   "palavra": "skill",
+   "sub": "e receba o link",
+   "ini": 2.5,
+   "fim": 5.0
+  },
+  {
+   "tipo": "acesso",
+   "layout": "dividido",
+   "titulo": "Lista de espera",
+   "sub": "só para convidados",
+   "itens": [
+    "Alfa",
+    "Beta",
+    "Gama"
+   ],
+   "estado": {
+    "texto": "sob convite"
+   },
+   "ini": 5.0,
+   "fim": 7.5
+  },
+  {
+   "tipo": "valor",
+   "layout": "arte",
+   "titulo": "Exemplo",
+   "antes": {
+    "texto": "R$ 100 mil",
+    "valor": 100,
+    "sub": "antes"
+   },
+   "depois": {
+    "texto": "R$ 28 mil",
+    "valor": 28,
+    "pre": "R$ ",
+    "suf": " mil",
+    "sub": "depois"
+   },
+   "ini": 7.5,
+   "fim": 10.0
+  }
+ ],
+ "destaques": [
+  "skill",
+  "likes"
+ ],
+ "gancho": {
+  "dura": 2.4,
+  "linhas": [
+   "TÍTULO DO GANCHO,",
+   "PARTE *EM DESTAQUE*"
+  ]
+ }
+}
